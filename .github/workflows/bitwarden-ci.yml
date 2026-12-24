@@ -11,6 +11,9 @@ on:
         default: false
 permissions:
   contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 env:
   COPR_PROJECT: bitwarden
   COPR_USERNAME: anudeepd
@@ -67,6 +70,8 @@ jobs:
           current_version=$(awk '/^Version:/ {print $2}' specs/bitwarden.spec)
           if [ "$current_version" = "$version_no_v" ]; then
             echo "Committed spec already at $version_no_v"
+          elif [ "$(printf '%s\n%s\n' "$current_version" "$version_no_v" | sort -V | tail -1)" != "$version_no_v" ]; then
+            echo "Committed spec $current_version is newer than upstream $version_no_v; not downgrading"
           else
             sed -i "s/^Version:.*/Version:        ${version_no_v}/" specs/bitwarden.spec
             # Keep the top changelog entry coherent with the patched Version so
