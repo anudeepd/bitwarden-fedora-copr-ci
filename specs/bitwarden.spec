@@ -55,7 +55,7 @@
 %global __requires_exclude ^(libffmpeg\.so|libc\.musl)
 
 Name:           bitwarden
-Version:        2026.8.0
+Version:        2026.11.2
 Release:        %autorelease
 Summary:        A secure and free password manager for all of your devices
 License:        GPL-3.0-only
@@ -162,7 +162,7 @@ fi
 # release), exactly as the earlier forced builds in these projects did.
 
 %changelog
-* Sat Nov 21 2026 Anudeep D <anudeepd2@gmail.com> - 2026.8.0-4
+* Sat Nov 21 2026 Anudeep D <anudeepd2@gmail.com> - 2026.11.2-1
 - Follow upstream's 2026.11.0 release asset rename: the open-source build is
   published as oss-Bitwarden-*.rpm with oss-latest-linux.yml metadata
 - Normalize the 0666/0777 file modes in upstream's 2026.11.0 payload to
